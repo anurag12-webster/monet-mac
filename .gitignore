@@ -1,0 +1,20 @@
+.build/
+.xcbuild/
+.swiftpm/
+dist/
+third_party/
+*.zip
+.DS_Store
+xcuserdata/
+
+# The promo film is large and is not part of the app.
+film/
+
+# Secrets never belong in the repository.
+.env
+.env.*
+*.p12
+*.p8
+*.pem
+*.cer
+*.mobileprovision

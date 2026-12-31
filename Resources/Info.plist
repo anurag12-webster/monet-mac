@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>Monet</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.oss.monet</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>Monet</string>
+    <key>CFBundleDisplayName</key>
+    <string>Monet</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>2.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>2</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.productivity</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Monet uses Apple Speech on this Mac when you choose it as your model.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Monet uses the microphone only while you dictate or record a meeting, and transcribes on this Mac.</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>Copyright © 2026 Anurag Kanade. MIT License.</string>
+</dict>
+</plist>
