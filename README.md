@@ -1,7 +1,34 @@
 # Monet
 
+<p align="center">
+  <img src="docs/images/banner.png" alt="Monet: write out loud" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/anurag12-webster/monet-mac/releases/latest/download/Monet.dmg"><b>Download for Mac</b></a><br>
+  Free and open source. Apple silicon, macOS 14 or later.
+</p>
+
+| | |
+|---|---|
+| <img src="docs/images/welcome.png" alt="The welcome tour"> | <img src="docs/images/writing.png" alt="Writing settings"> |
+| <img src="docs/images/models.png" alt="Speech models"> | <img src="docs/images/indicator.png" alt="Indicator styles"> |
+
 Dictation and meeting transcripts for the Mac. Speech is transcribed on the
 Mac itself.
+
+## Install
+
+1. Open `Monet.dmg` and drag Monet to Applications.
+2. Open Monet. macOS will say it can't verify the app, because it isn't
+   notarized yet. Go to **System Settings → Privacy & Security** and choose
+   **Open Anyway**.
+3. Allow Microphone and Accessibility access when Monet asks.
+
+Until the app is notarized, you may have to allow Accessibility again after
+installing an update.
+
+## Features
 
 - **Dictate anywhere.** Hold or tap the shortcut and talk. Text is typed as you
   speak, or pasted once you finish.
@@ -40,6 +67,7 @@ You need Xcode: it compiles the shaders MLX uses.
     scripts/build-app.sh --debug  # quicker to build
     scripts/run-app.sh
     scripts/test.sh
+    scripts/make-dmg.sh           # dist/Monet.dmg
 
 With only the Command Line Tools the script reuses
 `dist/mlx-shaders/default.metallib` from an earlier build. Rebuild it with Xcode
