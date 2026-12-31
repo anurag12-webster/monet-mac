@@ -11,4 +11,4 @@ if [[ ! -d /Applications/Xcode.app && -d "$CLT/Frameworks/Testing.framework" ]];
         -Xlinker -rpath -Xlinker "$CLT/Frameworks" -Xlinker -rpath -Xlinker "$CLT/usr/lib")
 fi
 swift test -j "${JOBS:-4}" --package-path "$ROOT" --disable-sandbox --cache-path "$ROOT/.build/cache" \
-       --disable-xctest "${FLAGS[@]}" "$@"
+       --disable-xctest ${FLAGS[@]+"${FLAGS[@]}"} "$@"
