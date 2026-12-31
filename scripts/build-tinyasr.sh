@@ -13,12 +13,15 @@ fi
 git -C "$SRC" checkout -q "$COMMIT"
 (cd "$SRC" && MACOSX_DEPLOYMENT_TARGET=14.0 cargo build --release --features c-api)
 OUT="$ROOT/Vendor/TinyASR.xcframework"
-mkdir -p "$OUT/macos-arm64/Headers"
+# A folder of its own: Xcode copies every library's headers into one place, and
+# two files called module.modulemap collide there.
+rm -rf "$OUT/macos-arm64/Headers"
+mkdir -p "$OUT/macos-arm64/Headers/TinyASR"
 cp "$SRC/target/release/libtinyasr.a" "$OUT/macos-arm64/libtinyasr.a"
 strip -S "$OUT/macos-arm64/libtinyasr.a"
-cp "$SRC/include/tinyasr.h" "$OUT/macos-arm64/Headers/"
+cp "$SRC/include/tinyasr.h" "$OUT/macos-arm64/Headers/TinyASR/"
 cp "$SRC/LICENSE" "$OUT/LICENSE"
-printf 'module TinyASR {\n    header "tinyasr.h"\n    export *\n}\n' > "$OUT/macos-arm64/Headers/module.modulemap"
+printf 'module TinyASR {\n    header "tinyasr.h"\n    export *\n}\n' > "$OUT/macos-arm64/Headers/TinyASR/module.modulemap"
 cat > "$OUT/Info.plist" <<'P'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
