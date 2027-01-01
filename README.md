@@ -17,6 +17,8 @@
 Dictation and meeting transcripts for the Mac. Speech is transcribed on the
 Mac itself.
 
+Website: [monet.anuragkanade.com](https://monet.anuragkanade.com)
+
 ## Install
 
 1. Open `Monet.dmg` and drag Monet to Applications.
