@@ -69,6 +69,9 @@ You need Xcode: it compiles the shaders MLX uses.
     scripts/test.sh
     scripts/make-dmg.sh           # dist/Monet.dmg
 
+Every push to `main` that changes the app publishes a new `Monet.dmg` under
+Releases. To start a new minor or major version, edit `Resources/Info.plist`.
+
 With only the Command Line Tools the script reuses
 `dist/mlx-shaders/default.metallib` from an earlier build. Rebuild it with Xcode
 after updating mlx-swift.

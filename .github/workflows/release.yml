@@ -1,23 +1,43 @@
 name: Release
 
-# Push a tag such as v2.0.1 to build Monet.dmg and publish it.
+# Every push to main that changes the app tests it, builds Monet.dmg and
+# publishes it as the latest release. Website and docs changes are ignored.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths:
+      - "Sources/**"
+      - "Tests/**"
+      - "Resources/**"
+      - "Vendor/**"
+      - "Package.*"
+      - "scripts/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+# One at a time. A newer push waits for the release in progress to finish.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   dmg:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - name: Check the tag matches the app's version
+      - uses: actions/checkout@v5
+      - name: Number this version
+        # Major and minor come from Info.plist; the last number is this run's.
         run: |
-          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Resources/Info.plist)
-          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "Info.plist says $version, the tag is $GITHUB_REF_NAME"; exit 1; }
+          plist=Resources/Info.plist
+          base=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' $plist | cut -d. -f1,2)
+          version="$base.$GITHUB_RUN_NUMBER"
+          /usr/libexec/PlistBuddy -c "Set CFBundleShortVersionString $version" \
+              -c "Set CFBundleVersion $((GITHUB_RUN_NUMBER + 2))" $plist
+          echo "VERSION=$version" >> "$GITHUB_ENV"
       - name: Test
         run: scripts/test.sh
       - name: Build the DMG
@@ -25,4 +45,4 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/Monet.dmg --title "Monet ${GITHUB_REF_NAME#v}" --generate-notes
+        run: gh release create "v$VERSION" dist/Monet.dmg --target "$GITHUB_SHA" --title "Monet $VERSION" --generate-notes --latest

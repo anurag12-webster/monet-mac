@@ -1,8 +1,7 @@
 name: CI
 
+# Pull requests are checked here. Pushes to main are checked by release.yml.
 on:
-  push:
-    branches: [main]
   pull_request:
 
 permissions:
@@ -17,7 +16,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Test
         run: scripts/test.sh
       - name: Build the app
