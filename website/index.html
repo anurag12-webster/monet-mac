@@ -1,230 +1,685 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monet: dictation and meeting notes for Mac</title>
-  <meta name="description" content="Hold a key, talk, and your words are typed. Free, open source dictation and meeting transcripts that run on your Mac.">
-  <meta name="theme-color" content="#3f4d52">
-  <meta property="og:title" content="Monet: write out loud">
-  <meta property="og:description" content="Free, open source dictation and meeting transcripts that run on your Mac.">
-  <meta property="og:image" content="https://monet.anuragkanade.com/assets/pond.jpg">
-  <meta property="og:url" content="https://monet.anuragkanade.com">
-  <link rel="icon" href="assets/icon.png">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
-  <link rel="preload" href="assets/pond.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.480-4.494 2.597-4.559-1.429-2.090-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
-    <symbol id="gh" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-  </svg>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monet: dictation and meeting notes for Mac</title>
+    <meta
+      name="description"
+      content="Hold a key, talk, and your words are typed. Free, open source dictation and meeting transcripts that run on your Mac."
+    />
+    <meta name="theme-color" content="#233c48" />
+    <meta property="og:title" content="Monet: write out loud" />
+    <meta
+      property="og:description"
+      content="Free, open source dictation and meeting transcripts that run on your Mac."
+    />
+    <meta property="og:image" content="https://monet.anuragkanade.com/assets/pond.jpg" />
+    <meta property="og:url" content="https://monet.anuragkanade.com" />
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+    />
+    <link rel="preload" href="assets/lilies.jpg" as="image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="apple" viewBox="0 0 24 24">
+        <path
+          d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.480-4.494 2.597-4.559-1.429-2.090-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+        />
+      </symbol>
+      <symbol id="gh" viewBox="0 0 24 24">
+        <path
+          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+        />
+      </symbol>
+    </svg>
 
-  <nav id="nav" class="island" data-state="idle">
-    <i class="water"></i>
-    <a class="brand" href="#"><canvas class="lily" aria-hidden="true"></canvas><span>Monet</span></a>
-    <div class="links">
-      <a href="#speak">How it works</a>
-      <a href="#clean">Clean up</a>
-      <a href="#models">Models</a>
-      <a href="#faq">Questions</a>
-    </div>
-    <div class="end">
-      <a class="gh" href="https://github.com/anurag12-webster/monet-mac" aria-label="Star Monet on GitHub"><svg class="ico" aria-hidden="true"><use href="#gh"/></svg><span>Star</span><em id="stars" hidden></em></a>
-      <a class="get" href="https://github.com/anurag12-webster/monet-mac/releases/latest/download/Monet.dmg"><svg class="ico" aria-hidden="true"><use href="#apple"/></svg>Download</a>
-    </div>
-  </nav>
+    <nav id="nav" aria-label="Main">
+      <a class="brand" href="#top">
+        <canvas class="lily" aria-hidden="true"></canvas>
+        <span>Monet</span>
+      </a>
+      <div class="links">
+        <a href="#features">How it works</a>
+        <a href="#meet">Meetings</a>
+        <a href="#gallery">App tour</a>
+        <a href="#faq">Questions</a>
+      </div>
+      <div class="end">
+        <a class="gh" href="https://github.com/anurag12-webster/monet-mac" aria-label="Monet on GitHub">
+          <svg class="ico" aria-hidden="true"><use href="#gh" /></svg>
+          <span>GitHub</span>
+          <em id="stars" hidden></em>
+        </a>
+        <a
+          class="get"
+          href="https://github.com/anurag12-webster/monet-mac/releases/latest/download/Monet.dmg"
+        >
+          <svg class="ico" aria-hidden="true"><use href="#apple" /></svg>
+          Download
+        </a>
+      </div>
+    </nav>
 
-  <header class="hero">
-    <h1>Write out loud.</h1>
-    <p class="lead">Hold a key, talk, let go. Monet types what you meant in whatever app you're in, and does the listening on your Mac.</p>
-    <div class="actions">
-      <a class="button" href="https://github.com/anurag12-webster/monet-mac/releases/latest/download/Monet.dmg"><svg class="ico" aria-hidden="true"><use href="#apple"/></svg>Download for Mac</a>
-      <button id="hold" class="button ghost" type="button">Hold to try it</button>
-    </div>
-    <p class="fine">Free and open source. Apple silicon, macOS 14 or later.</p>
-
-    <div class="mac" aria-label="A demonstration: a message is dictated and sent">
-      <div class="menubar" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#apple"/></svg><b>Messages</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-        <span class="status-items"><canvas class="lily" aria-hidden="true"></canvas><svg class="sf" viewBox="0 0 24 24"><path d="M3 9.500a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M10 16.500a3 3 0 0 1 4 0"/></svg><em class="battery"></em><time>Thu 9:41</time></span></div>
-      <div class="island notch" data-state="idle"><i class="water"></i><div class="row"><canvas class="lily" aria-hidden="true"></canvas><span class="status">Monet</span><span class="clock">0:00</span></div><p class="heard"></p></div>
-      <div class="win chat">
-        <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="who"><i class="avatar">P</i><b>Priya</b></div><svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-3.500v9L15 13"/></svg></div>
-        <div class="thread">
-          <time>Today 9:38</time>
-          <p class="them">Still on for lunch today?</p>
-          <p class="them tail">I found a place by the water.</p>
-          <p class="me tail" hidden></p>
+    <header class="hero" id="top">
+      <div class="art" aria-hidden="true"></div>
+      <div class="intro">
+        <p class="eyebrow">
+          <span class="sound" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          Voice dictation for Mac
+        </p>
+        <h1>
+          Write
+          <em>out loud.</em>
+        </h1>
+        <p class="lead">
+          Speak naturally. Monet turns your voice into polished text in any app, right on your Mac.
+        </p>
+        <div class="actions">
+          <a
+            class="button"
+            href="https://github.com/anurag12-webster/monet-mac/releases/latest/download/Monet.dmg"
+          >
+            <svg class="ico" aria-hidden="true"><use href="#apple" /></svg>
+            Download for Mac
+          </a>
+          <button id="hold" class="button ghost" type="button" aria-controls="sample">
+            <svg class="sf" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="13" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6" />
+            </svg>
+            Hold for demo
+          </button>
         </div>
-        <div class="compose"><span class="plus">+</span><div class="field"><span class="typed"></span><i class="caret"></i><span class="ph">iMessage</span></div></div>
+        <p class="fine">Free &amp; open source · Apple silicon · macOS 14+</p>
       </div>
-    </div>
-    <p class="plaque">Claude Monet, Water-lily Pond, 1917–1919. Art Institute of Chicago.</p>
-  </header>
+      <div class="sample" id="sample" data-state="listening">
+        <div class="indicator">
+          <canvas class="lily" aria-hidden="true"></canvas>
+          <span class="status">Demo</span>
+          <span class="meter" aria-hidden="true"></span>
+        </div>
+        <p class="transcript">Let’s meet by the water at one.</p>
+      </div>
+      <div class="artbar">
+        <div>
+          <em id="painting" aria-live="polite">Water Lilies, 1906</em>
+          <span>Claude Monet</span>
+        </div>
+        <a href="#features" aria-label="Explore features">
+          <svg class="sf" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></svg>
+        </a>
+        <div class="switch">
+          <span id="count">01 / 02</span>
+          <button aria-label="Previous painting">←</button>
+          <button aria-label="Next painting">→</button>
+        </div>
+      </div>
+    </header>
 
-  <main>
-    <section class="anywhere">
-      <h2>Wherever the cursor blinks</h2>
-      <p class="sub">Mail, notes, code. Monet types where you already are.</p>
-      <div class="tabs" role="group" aria-label="Choose an app">
-        <button type="button" data-app="mail" aria-pressed="true">Mail</button>
-        <button type="button" data-app="notes" aria-pressed="false">Notes</button>
-        <button type="button" data-app="code" aria-pressed="false">Code</button>
+    <main>
+      <div id="features" class="features wrap">
+        <section class="anywhere">
+          <h2>
+            In every
+            <em>app.</em>
+          </h2>
+          <p class="sub">Mail, notes, code. Monet types where you already are.</p>
+          <div class="tabs" role="group" aria-label="Choose an app">
+            <button type="button" data-app="mail" aria-pressed="true">Mail</button>
+            <button type="button" data-app="notes" aria-pressed="false">Notes</button>
+            <button type="button" data-app="code" aria-pressed="false">Code</button>
+          </div>
+          <div class="win app" data-app="mail">
+            <div class="bar">
+              <span class="lights" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+              <b id="apptitle">New message</b>
+              <span class="tools">
+                <svg class="sf" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M20 11l-8.5 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.600 1.600 0 0 1-2.300-2.300L14 7.700"
+                  /></svg
+                ><svg class="sf" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 20h4L19 9l-4-4L4 16v4ZM13.500 6.500l4 4" /></svg
+                ><svg class="sf" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 3 3 10.5l7 2.5 2.5 7L21 3ZM10 13l5-5" />
+                </svg>
+              </span>
+            </div>
+            <div class="body">
+              <ul class="side" aria-hidden="true">
+                <li class="on">
+                  <b>Saturday</b>
+                  <span>Buy oat milk</span>
+                </li>
+                <li>
+                  <b>Trip ideas</b>
+                  <span>Giverny in May</span>
+                </li>
+                <li>
+                  <b>Book list</b>
+                  <span>Four to read</span>
+                </li>
+              </ul>
+              <div class="doc">
+                <div class="fields" aria-hidden="true">
+                  <p>
+                    <span>To:</span>
+                    <em>Design team</em>
+                  </p>
+                  <p>
+                    <span>Subject:</span>
+                    New build
+                  </p>
+                </div>
+                <p class="text">
+                  <span id="apptext"></span>
+                  <i class="caret"></i>
+                </p>
+              </div>
+            </div>
+            <div class="pill">
+              <canvas class="lily" aria-hidden="true"></canvas>
+              <span>Listening</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="speak" class="panel speak">
+          <div class="copy">
+            <h2>
+              One
+              <em>shortcut.</em>
+            </h2>
+            <p>
+              Press
+              <kbd>fn</kbd>
+              <kbd>control</kbd>
+              or choose your own keys.
+            </p>
+            <ul class="ways">
+              <li>
+                <button type="button" aria-pressed="true">
+                  <b>Hold to talk</b>
+                  <span>Let go and it's typed.</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" aria-pressed="false">
+                  <b>Tap for hands-free</b>
+                  <span>Tap again when you're done.</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" aria-pressed="false">
+                  <b>Escape to cancel</b>
+                  <span>Nothing gets typed.</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="board" aria-hidden="true">
+            <div class="screen">
+              <div class="island notch" data-state="idle">
+                <i class="water"></i>
+                <div class="row">
+                  <canvas class="lily" aria-hidden="true"></canvas>
+                  <span class="status">Monet</span>
+                </div>
+              </div>
+              <p class="output"></p>
+            </div>
+            <div class="deck">
+              <span class="key" data-key="esc"><b>esc</b></span>
+              <span class="key" data-key="fn">
+                <i>&#127760;&#xFE0E;</i>
+                <b>fn</b>
+              </span>
+              <span class="key" data-key="control">
+                <i>⌃</i>
+                <b>control</b>
+              </span>
+              <span class="key">
+                <i>⌥</i>
+                <b>option</b>
+              </span>
+              <span class="key wide">
+                <i>⌘</i>
+                <b>command</b>
+              </span>
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="win app" data-app="mail">
-        <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><b id="apptitle">New message</b><span class="tools"><svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8.5 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.600 1.600 0 0 1-2.300-2.300L14 7.700"/></svg><svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.500 6.500l4 4"/></svg><svg class="sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3ZM10 13l5-5"/></svg></span></div>
-        <div class="body">
-          <ul class="side" aria-hidden="true"><li class="on"><b>Saturday</b><span>Buy oat milk</span></li><li><b>Trip ideas</b><span>Giverny in May</span></li><li><b>Book list</b><span>Four to read</span></li></ul>
-          <div class="doc">
-            <div class="fields" aria-hidden="true"><p><span>To:</span><em>Design team</em></p><p><span>Subject:</span>New build</p></div>
-            <p class="text"><span id="apptext"></span><i class="caret"></i></p>
+
+      <section id="clean" class="clean">
+        <div class="sheet">
+          <h2>
+            From thought to
+            <em>sentence.</em>
+          </h2>
+          <p class="sub">
+            Monet removes filler words, follows your corrections and formats times and numbers.
+          </p>
+          <div class="tabs flip" role="group" aria-label="Show">
+            <button type="button" data-mode="said" aria-pressed="true">What you said</button>
+            <button type="button" data-mode="typed" aria-pressed="false">What Monet typed</button>
+          </div>
+          <p class="sentence"></p>
+          <p class="tally"></p>
+          <div class="engines" role="group" aria-label="Where clean up runs">
+            <button type="button" aria-pressed="true">
+              <canvas class="lily logo" aria-hidden="true"></canvas>
+              <b>Instant</b>
+              <span>Built in, on your Mac</span>
+            </button>
+            <button type="button" aria-pressed="false">
+              <img
+                class="logo"
+                src="https://cdn-avatars.huggingface.co/v1/production/uploads/637cefc1ca8c4cc8d0e7bff5/JXubA5zevq3aZJBTE95Qk.png"
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+              <b>S1-mini</b>
+              <span>By Superwhisper, on your Mac</span>
+            </button>
+            <button type="button" aria-pressed="false">
+              <img
+                class="logo"
+                src="https://cdn-avatars.huggingface.co/v1/production/uploads/68783facef79a05727260de3/UPX5RQxiPGA-ZbBmArIKq.png"
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+              <b>ChatGPT</b>
+              <span>Your ChatGPT plan</span>
+            </button>
+            <button type="button" aria-pressed="false">
+              <i class="logo mark claude" aria-hidden="true"></i>
+              <b>Claude</b>
+              <span>Your API key</span>
+            </button>
+            <button type="button" aria-pressed="false">
+              <i class="logo mark gemini" aria-hidden="true"></i>
+              <b>Gemini</b>
+              <span>Your API key</span>
+            </button>
           </div>
         </div>
-        <div class="pill"><canvas class="lily" aria-hidden="true"></canvas><span>Listening</span></div>
-      </div>
-    </section>
+      </section>
 
-    <section id="speak" class="panel speak">
-      <div class="copy">
-        <h2>One shortcut.<br>That's the interface.</h2>
-        <p>There is no window to open. Monet waits at your notch until you press <kbd>fn</kbd> <kbd>control</kbd>, or any shortcut you choose.</p>
-        <ul class="ways">
-          <li><button type="button" aria-pressed="true"><b>Hold to talk</b><span>Let go and it's typed.</span></button></li>
-          <li><button type="button" aria-pressed="false"><b>Tap for hands-free</b><span>Tap again when you're done.</span></button></li>
-          <li><button type="button" aria-pressed="false"><b>Escape to cancel</b><span>Nothing gets typed.</span></button></li>
+      <section class="meet" id="meet">
+        <div class="copy">
+          <h2>
+            Remember
+            <em>who said what.</em>
+          </h2>
+          <p class="sub">
+            Record a call or a room. The transcript arrives split by speaker, searchable, with every line
+            playable.
+          </p>
+        </div>
+        <div class="recorder">
+          <div class="rechead">
+            <b>Design review</b>
+            <span class="rectime">0:00</span>
+          </div>
+          <div class="wave" aria-hidden="true"></div>
+          <div class="timeline" aria-hidden="true"></div>
+          <ol class="lines"></ol>
+          <p class="example">An example transcript</p>
+        </div>
+      </section>
+
+      <section id="models" class="models">
+        <h2>
+          Your voice stays
+          <em>on your Mac.</em>
+        </h2>
+        <p class="sub">
+          No account, no analytics. Pick the model that fits how you talk. You choose what to download.
+        </p>
+        <div class="trio">
+          <article class="tile one">
+            <img
+              class="logo"
+              src="https://cdn-avatars.huggingface.co/v1/production/uploads/6736230d1b792db99a984d94/D4J25E3S7Gu-U4tomxPGB.png"
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <h3>TinyASR</h3>
+            <small>by Telegram</small>
+            <p>60+ languages, in packs of about 35&nbsp;MB</p>
+            <div class="demo">
+              <span id="lang">French</span>
+              <b id="phrase">Où est la gare ?</b>
+            </div>
+          </article>
+          <article class="tile two">
+            <img
+              class="logo"
+              src="https://cdn-avatars.huggingface.co/v1/production/uploads/6509fc8d11afda55cae0b2e7/6tyQ-L7VxHMOSKIOff09A.png"
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <h3>Moonshine</h3>
+            <small>by Moonshine AI</small>
+            <p>English words that appear while you talk</p>
+            <div class="demo">
+              <span>Live</span>
+              <b id="live"></b>
+            </div>
+          </article>
+          <article class="tile three">
+            <img
+              class="logo"
+              src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <h3>Parakeet</h3>
+            <small>by NVIDIA</small>
+            <p>Accurate English, with punctuation</p>
+            <div class="demo">
+              <span>2.5&nbsp;GB, once</span>
+              <div class="wave small" aria-hidden="true"></div>
+            </div>
+          </article>
+        </div>
+        <ul class="also" aria-label="Also available">
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#apple" /></svg>
+            Apple Speech, built in
+          </li>
+          <li>
+            <img
+              class="logo"
+              src="https://cdn-avatars.huggingface.co/v1/production/uploads/68783facef79a05727260de3/UPX5RQxiPGA-ZbBmArIKq.png"
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            Whisper Turbo
+          </li>
+          <li>
+            <img
+              class="logo"
+              src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg"
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            Qwen3 ASR
+          </li>
+          <li>Anything compatible on Hugging Face</li>
         </ul>
-      </div>
-      <div class="board" aria-hidden="true">
-        <div class="screen">
-          <div class="island notch" data-state="idle"><i class="water"></i><div class="row"><canvas class="lily" aria-hidden="true"></canvas><span class="status">Monet</span></div></div>
-          <p class="output"></p>
+      </section>
+
+      <section class="details">
+        <h2>
+          In your
+          <em>own words.</em>
+        </h2>
+        <div class="bento">
+          <div class="box">
+            <svg class="sf" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0ZM12 6v14" />
+            </svg>
+            <h3>Your words</h3>
+            <p>Names and terms, spelled your way.</p>
+            <div class="chips">
+              <span>Priya</span>
+              <span>Giverny</span>
+              <span>Parakeet</span>
+              <span>Kubernetes</span>
+              <span class="add">+ Add</span>
+            </div>
+          </div>
+          <div class="box">
+            <svg class="sf" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m4 14H3l4 4" /></svg>
+            <h3>Replacements</h3>
+            <p>Say a phrase, get exactly that.</p>
+            <dl>
+              <div>
+                <dt>"my email"</dt>
+                <dd>hello@studio.co</dd>
+              </div>
+              <div>
+                <dt>"sign off"</dt>
+                <dd>Warmly, Asha</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="box">
+            <svg class="sf" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 4h16v13h-9l-6 4v-4H4ZM8 9h8m-8 4h5" />
+            </svg>
+            <h3>A tone for each app</h3>
+            <p>Relaxed in chat, formal in mail.</p>
+            <dl>
+              <div>
+                <dt>Slack</dt>
+                <dd>sounds good, see you then</dd>
+              </div>
+              <div>
+                <dt>Mail</dt>
+                <dd>Sounds good. See you then.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="box">
+            <svg class="sf" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 16 17 3l4 4L8 20l-5 1ZM14 6l4 4" />
+            </svg>
+            <h3>Edit by voice</h3>
+            <p>Select text and say what to change.</p>
+            <dl>
+              <div>
+                <dt>Selected</dt>
+                <dd><mark>we cant make it friday</mark></dd>
+              </div>
+              <div>
+                <dt>You say</dt>
+                <dd>"make it polite"</dd>
+              </div>
+            </dl>
+          </div>
         </div>
-        <div class="deck">
-          <span class="key" data-key="esc"><b>esc</b></span>
-          <span class="key" data-key="fn"><i>&#127760;&#xFE0E;</i><b>fn</b></span>
-          <span class="key" data-key="control"><i>⌃</i><b>control</b></span>
-          <span class="key"><i>⌥</i><b>option</b></span>
-          <span class="key wide"><i>⌘</i><b>command</b></span>
+      </section>
+
+      <section class="gallery" id="gallery" aria-label="App tour">
+        <div class="wrap">
+          <div class="tabs" role="tablist" aria-label="Screens of the app">
+            <button
+              role="tab"
+              id="t0"
+              aria-controls="shot"
+              aria-selected="true"
+              data-src="writing"
+              data-alt="The Writing page, showing speech before and after clean up"
+              data-caption="Choose how your words look, add names it should know, and edit text by voice."
+            >
+              Writing
+            </button>
+            <button
+              role="tab"
+              id="t1"
+              aria-controls="shot"
+              aria-selected="false"
+              tabindex="-1"
+              data-src="models"
+              data-alt="The Models page listing speech models"
+              data-caption="Every model shows what it is good at, its size and its accuracy where measured."
+            >
+              Models
+            </button>
+            <button
+              role="tab"
+              id="t2"
+              aria-controls="shot"
+              aria-selected="false"
+              tabindex="-1"
+              data-src="indicator"
+              data-alt="Indicator settings with the island and pill styles"
+              data-caption="A lily sways at the notch, or in a pill you can put anywhere."
+            >
+              Indicator
+            </button>
+            <button
+              role="tab"
+              id="t3"
+              aria-controls="shot"
+              aria-selected="false"
+              tabindex="-1"
+              data-src="welcome"
+              data-alt="The welcome screen asking for microphone and accessibility access"
+              data-caption="Two permissions and a model, and you're dictating."
+            >
+              First run
+            </button>
+          </div>
+          <figure id="shot" role="tabpanel" aria-labelledby="t0">
+            <div class="window">
+              <span class="lights" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+              <img
+                id="screen"
+                loading="lazy"
+                src="assets/writing.jpg"
+                alt="The Writing page, showing speech before and after clean up"
+                width="1880"
+                height="1280"
+              />
+            </div>
+            <figcaption id="caption">
+              Choose how your words look, add names it should know, and edit text by voice.
+            </figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="clean" class="clean">
-      <div class="sheet">
-        <h2>Talk loosely. Send it neat.</h2>
-        <p class="sub">Clean up drops the ums, keeps your correction when you change your mind, and writes times and numbers properly.</p>
-        <div class="tabs flip" role="group" aria-label="Show">
-          <button type="button" data-mode="said" aria-pressed="true">What you said</button>
-          <button type="button" data-mode="typed" aria-pressed="false">What Monet typed</button>
+      <section id="faq" class="install wrap">
+        <div>
+          <h2>Get started</h2>
+          <ol>
+            <li>
+              Open
+              <b>Monet.dmg</b>
+              and drag Monet to Applications.
+            </li>
+            <li>
+              Open Monet. macOS says it can't verify the app, because Apple hasn't notarized it. Click
+              <b>Done</b>
+              .
+            </li>
+            <li>
+              In
+              <b>System Settings → Privacy &amp; Security</b>
+              , scroll down and choose
+              <b>Open Anyway</b>
+              .
+            </li>
+            <li>Allow Microphone and Accessibility access when asked.</li>
+          </ol>
         </div>
-        <p class="sentence" aria-live="polite"></p>
-        <p class="tally"></p>
-        <div class="engines" role="group" aria-label="Where clean up runs">
-          <button type="button" aria-pressed="true"><canvas class="lily logo" aria-hidden="true"></canvas><b>Instant</b><span>Built in, on your Mac</span></button>
-          <button type="button" aria-pressed="false"><img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/637cefc1ca8c4cc8d0e7bff5/JXubA5zevq3aZJBTE95Qk.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><b>S1-mini</b><span>By Superwhisper, on your Mac</span></button>
-          <button type="button" aria-pressed="false"><img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/68783facef79a05727260de3/UPX5RQxiPGA-ZbBmArIKq.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><b>ChatGPT</b><span>Your ChatGPT plan</span></button>
-          <button type="button" aria-pressed="false"><i class="logo mark claude" aria-hidden="true"></i><b>Claude</b><span>Your API key</span></button>
-          <button type="button" aria-pressed="false"><i class="logo mark gemini" aria-hidden="true"></i><b>Gemini</b><span>Your API key</span></button>
+        <div class="faq">
+          <h2>Questions</h2>
+          <details>
+            <summary>Is it really free?</summary>
+            <p>Yes. It is open source under the MIT licence.</p>
+          </details>
+          <details>
+            <summary>Does my voice leave my Mac?</summary>
+            <p>
+              No. Speech is transcribed on the Mac. Text leaves it only if you connect a cloud model for clean
+              up or voice edits. Monet also goes online to download models and their makers' logos.
+            </p>
+          </details>
+          <details>
+            <summary>Why does macOS warn me?</summary>
+            <p>
+              Notarizing an app needs a paid Apple developer account, which Monet doesn't have yet. You can
+              read the code and build it yourself.
+            </p>
+          </details>
+          <details>
+            <summary>Will it run on an Intel Mac?</summary>
+            <p>No. The speech models need Apple silicon.</p>
+          </details>
+          <details>
+            <summary>How do I update?</summary>
+            <p>
+              Download the newest Monet.dmg and replace the app. macOS may ask you to allow Accessibility
+              again.
+            </p>
+          </details>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <section class="meet">
-      <div class="copy">
-        <h2>Meetings, with who said what</h2>
-        <p class="sub">Record a call or a room. The transcript arrives split by speaker, searchable, with every line playable.</p>
-      </div>
-      <div class="recorder">
-        <div class="rechead"><b>Design review</b><span class="rectime">0:00</span></div>
-        <div class="wave" aria-hidden="true"></div>
-        <div class="timeline" aria-hidden="true"></div>
-        <ol class="lines"></ol>
-        <p class="example">An example transcript</p>
-      </div>
-    </section>
-
-    <section id="models" class="models">
-      <h2>Your voice stays on your Mac</h2>
-      <p class="sub">No account, no analytics. Pick the model that fits how you talk; nothing downloads until you ask.</p>
-      <div class="trio">
-        <article class="tile one">
-          <img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6736230d1b792db99a984d94/D4J25E3S7Gu-U4tomxPGB.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><h3>TinyASR</h3><small>by Telegram</small><p>60+ languages, in packs of about 35&nbsp;MB</p>
-          <div class="demo"><span id="lang">French</span><b id="phrase">Où est la gare ?</b></div>
-        </article>
-        <article class="tile two">
-          <img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6509fc8d11afda55cae0b2e7/6tyQ-L7VxHMOSKIOff09A.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><h3>Moonshine</h3><small>by Moonshine AI</small><p>English words that appear while you talk</p>
-          <div class="demo"><span>Live</span><b id="live"></b></div>
-        </article>
-        <article class="tile three">
-          <img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><h3>Parakeet</h3><small>by NVIDIA</small><p>Accurate English, with punctuation</p>
-          <div class="demo"><span>2.5&nbsp;GB, once</span><div class="wave small" aria-hidden="true"></div></div>
-        </article>
-      </div>
-      <ul class="also" aria-label="Also available">
-        <li><svg class="ico" aria-hidden="true"><use href="#apple"/></svg>Apple Speech, built in</li>
-        <li><img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/68783facef79a05727260de3/UPX5RQxiPGA-ZbBmArIKq.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">Whisper Turbo</li>
-        <li><img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">Qwen3 ASR</li>
-        <li>Anything compatible on Hugging Face</li>
-      </ul>
-    </section>
-
-    <section class="details">
-      <h2>It learns how you write</h2>
-      <div class="bento">
-        <div class="box"><h3>Your words</h3><p>Names and terms, spelled your way.</p><div class="chips"><span>Priya</span><span>Giverny</span><span>Parakeet</span><span>Kubernetes</span><span class="add">+ Add</span></div></div>
-        <div class="box"><h3>Replacements</h3><p>Say a phrase, get exactly that.</p><dl><div><dt>"my email"</dt><dd>hello@studio.co</dd></div><div><dt>"sign off"</dt><dd>Warmly, Asha</dd></div></dl></div>
-        <div class="box"><h3>A tone for each app</h3><p>Relaxed in chat, formal in mail.</p><dl><div><dt>Slack</dt><dd>sounds good, see you then</dd></div><div><dt>Mail</dt><dd>Sounds good. See you then.</dd></div></dl></div>
-        <div class="box"><h3>Edit by voice</h3><p>Select text and say what to change.</p><dl><div><dt>Selected</dt><dd><mark>we cant make it friday</mark></dd></div><div><dt>You say</dt><dd>"make it polite"</dd></div></dl></div>
-      </div>
-    </section>
-
-    <section class="gallery">
+    <footer>
       <div class="wrap">
-        <div class="tabs" role="tablist" aria-label="Screens of the app">
-          <button role="tab" id="t0" aria-controls="shot" aria-selected="true" data-src="writing" data-alt="The Writing page, showing speech before and after clean up" data-caption="Choose how your words look, add names it should know, and edit text by voice.">Writing</button>
-          <button role="tab" id="t1" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="models" data-alt="The Models page listing speech models" data-caption="Every model shows what it is good at, its size and its accuracy where measured.">Models</button>
-          <button role="tab" id="t2" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="indicator" data-alt="Indicator settings with the island and pill styles" data-caption="A lily sways at the notch, or in a pill you can put anywhere.">Indicator</button>
-          <button role="tab" id="t3" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="welcome" data-alt="The welcome screen asking for microphone and accessibility access" data-caption="Two permissions and a model, and you're dictating.">First run</button>
-        </div>
-        <figure id="shot" role="tabpanel" aria-labelledby="t0">
-          <div class="window"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img id="screen" src="assets/writing.jpg" alt="The Writing page, showing speech before and after clean up" width="1880" height="1280"></div>
-          <figcaption id="caption">Choose how your words look, add names it should know, and edit text by voice.</figcaption>
-        </figure>
+        <canvas class="lily big" aria-hidden="true"></canvas>
+        <h2>
+          Rest your
+          <em>hands.</em>
+        </h2>
+        <a
+          class="button"
+          href="https://github.com/anurag12-webster/monet-mac/releases/latest/download/Monet.dmg"
+        >
+          <svg class="ico" aria-hidden="true"><use href="#apple" /></svg>
+          Download for Mac
+        </a>
+        <p>
+          Made by
+          <a href="https://anuragkanade.com">Anurag Kanade</a>
+          .
+          <a href="https://github.com/anurag12-webster/monet-mac">Source and licence</a>
+          .
+        </p>
+        <p class="plaque">
+          Claude Monet, Water Lilies (1906) and Water-lily Pond (1917–1919), Art Institute of Chicago. Both
+          paintings on this page are in the public domain, via Wikimedia Commons.
+        </p>
       </div>
-    </section>
-
-    <section id="faq" class="install wrap">
-      <div>
-        <h2>Install it</h2>
-        <ol>
-          <li>Open <b>Monet.dmg</b> and drag Monet to Applications.</li>
-          <li>Open Monet. macOS says it can't verify the app, because Apple hasn't notarized it. Click <b>Done</b>.</li>
-          <li>In <b>System Settings → Privacy &amp; Security</b>, scroll down and choose <b>Open Anyway</b>.</li>
-          <li>Allow Microphone and Accessibility access when asked.</li>
-        </ol>
-      </div>
-      <div class="faq">
-        <h2>Questions</h2>
-        <details><summary>Is it really free?</summary><p>Yes. It is open source under the MIT licence.</p></details>
-        <details><summary>Does my voice leave my Mac?</summary><p>No. Speech is transcribed on the Mac. Text leaves it only if you connect a cloud model for clean up or voice edits. Monet also goes online to download models and their makers' logos.</p></details>
-        <details><summary>Why does macOS warn me?</summary><p>Notarizing an app needs a paid Apple developer account, which Monet doesn't have yet. You can read the code and build it yourself.</p></details>
-        <details><summary>Will it run on an Intel Mac?</summary><p>No. The speech models need Apple silicon.</p></details>
-        <details><summary>How do I update?</summary><p>Download the newest Monet.dmg and replace the app. macOS may ask you to allow Accessibility again.</p></details>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <canvas class="lily big" aria-hidden="true"></canvas>
-      <h2>Rest your hands.</h2>
-      <a class="button" href="https://github.com/anurag12-webster/monet-mac/releases/latest/download/Monet.dmg"><svg class="ico" aria-hidden="true"><use href="#apple"/></svg>Download for Mac</a>
-      <p>Made by <a href="https://anuragkanade.com">Anurag Kanade</a>. <a href="https://github.com/anurag12-webster/monet-mac">Source and licence</a>.</p>
-      <p class="plaque">Claude Monet, Water Lilies, 1906, Art Institute of Chicago. Both paintings on this page are in the public domain, via Wikimedia Commons.</p>
-    </div>
-  </footer>
-  <script src="site.js"></script>
-</body>
+    </footer>
+    <script src="site.js"></script>
+  </body>
 </html>
