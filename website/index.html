@@ -32,7 +32,7 @@
       <a href="#faq">Questions</a>
     </div>
     <div class="end">
-      <a class="gh" href="https://github.com/anurag12-webster/monet-mac" aria-label="Monet on GitHub"><svg class="ico" aria-hidden="true"><use href="#gh"/></svg></a>
+      <a class="gh" href="https://github.com/anurag12-webster/monet-mac" aria-label="Star Monet on GitHub"><svg class="ico" aria-hidden="true"><use href="#gh"/></svg><span>Star</span><em id="stars" hidden></em></a>
       <a class="get" href="https://github.com/anurag12-webster/monet-mac/releases/latest/download/Monet.dmg"><svg class="ico" aria-hidden="true"><use href="#apple"/></svg>Download</a>
     </div>
   </nav>
@@ -122,11 +122,11 @@
         <p class="sentence" aria-live="polite"></p>
         <p class="tally"></p>
         <div class="engines" role="group" aria-label="Where clean up runs">
-          <button type="button" aria-pressed="true"><b>Instant</b><span>Built in, on your Mac</span></button>
-          <button type="button" aria-pressed="false"><b>S1-mini</b><span>By Superwhisper, on your Mac</span></button>
-          <button type="button" aria-pressed="false"><b>ChatGPT</b><span>Your ChatGPT plan</span></button>
-          <button type="button" aria-pressed="false"><b>Claude</b><span>Your API key</span></button>
-          <button type="button" aria-pressed="false"><b>Gemini</b><span>Your API key</span></button>
+          <button type="button" aria-pressed="true"><canvas class="lily logo" aria-hidden="true"></canvas><b>Instant</b><span>Built in, on your Mac</span></button>
+          <button type="button" aria-pressed="false"><img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/637cefc1ca8c4cc8d0e7bff5/JXubA5zevq3aZJBTE95Qk.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><b>S1-mini</b><span>By Superwhisper, on your Mac</span></button>
+          <button type="button" aria-pressed="false"><img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/68783facef79a05727260de3/UPX5RQxiPGA-ZbBmArIKq.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><b>ChatGPT</b><span>Your ChatGPT plan</span></button>
+          <button type="button" aria-pressed="false"><i class="logo mark claude" aria-hidden="true"></i><b>Claude</b><span>Your API key</span></button>
+          <button type="button" aria-pressed="false"><i class="logo mark gemini" aria-hidden="true"></i><b>Gemini</b><span>Your API key</span></button>
         </div>
       </div>
     </section>
@@ -150,19 +150,24 @@
       <p class="sub">No account, no analytics. Pick the model that fits how you talk; nothing downloads until you ask.</p>
       <div class="trio">
         <article class="tile one">
-          <h3>TinyASR</h3><p>60+ languages, in packs of about 35&nbsp;MB</p>
+          <img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6736230d1b792db99a984d94/D4J25E3S7Gu-U4tomxPGB.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><h3>TinyASR</h3><small>by Telegram</small><p>60+ languages, in packs of about 35&nbsp;MB</p>
           <div class="demo"><span id="lang">French</span><b id="phrase">Où est la gare ?</b></div>
         </article>
         <article class="tile two">
-          <h3>Moonshine</h3><p>English words that appear while you talk</p>
+          <img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6509fc8d11afda55cae0b2e7/6tyQ-L7VxHMOSKIOff09A.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><h3>Moonshine</h3><small>by Moonshine AI</small><p>English words that appear while you talk</p>
           <div class="demo"><span>Live</span><b id="live"></b></div>
         </article>
         <article class="tile three">
-          <h3>Parakeet</h3><p>Accurate English, with punctuation</p>
+          <img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"><h3>Parakeet</h3><small>by NVIDIA</small><p>Accurate English, with punctuation</p>
           <div class="demo"><span>2.5&nbsp;GB, once</span><div class="wave small" aria-hidden="true"></div></div>
         </article>
       </div>
-      <p class="also">Also Apple Speech (built in), Whisper Turbo, Qwen3 ASR, and anything compatible you find on Hugging Face.</p>
+      <ul class="also" aria-label="Also available">
+        <li><svg class="ico" aria-hidden="true"><use href="#apple"/></svg>Apple Speech, built in</li>
+        <li><img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/68783facef79a05727260de3/UPX5RQxiPGA-ZbBmArIKq.png" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">Whisper Turbo</li>
+        <li><img class="logo" src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">Qwen3 ASR</li>
+        <li>Anything compatible on Hugging Face</li>
+      </ul>
     </section>
 
     <section class="details">

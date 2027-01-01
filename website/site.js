@@ -299,3 +299,14 @@ function paintLily(g, w, h, time, voice) {
     });
   });
 })();
+
+// The real star count, once the repository is public. Nothing is shown until then.
+fetch("https://api.github.com/repos/anurag12-webster/monet-mac")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((repo) => {
+    if (!repo?.stargazers_count) return;
+    const stars = $("#stars");
+    stars.textContent = new Intl.NumberFormat("en", { notation: "compact" }).format(repo.stargazers_count);
+    stars.hidden = false;
+  })
+  .catch(() => {});
